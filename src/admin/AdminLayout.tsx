@@ -1,9 +1,20 @@
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { useRef } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { gsap, MOTION_OK, useGSAP } from '../motion/gsap'
 import { ResetDemoButton } from './ResetDemo'
 import { isStorageAvailable, useDemoState } from '../store/store'
 
 export function AdminLayout() {
   useDemoState() // re-render the banner when storage state changes
+  const main = useRef<HTMLDivElement>(null)
+  const page = useLocation().pathname.replace(/\/requests\/.+$/, '/requests')
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add(MOTION_OK, () => {
+      gsap.from('.a-page > header, .a-page > .summary-line, .a-page .section, .a-page .toolbar, .a-page .chips, .a-page .table-wrap, .a-page .cols-2 > div, .a-page .setting-block, .a-page .tabs', { opacity: 0, y: 18, duration: 0.7, ease: 'power3.out', stagger: 0.06, clearProps: 'opacity,transform' })
+    })
+    return () => mm.revert()
+  }, { scope: main, dependencies: [page] })
   return (
     <div className="admin">
       <aside className="a-side">
@@ -17,7 +28,7 @@ export function AdminLayout() {
         </nav>
         <p className="a-foot">Management demonstration<br />Example data only</p>
       </aside>
-      <div className="a-main">
+      <div className="a-main" ref={main}>
         <div className="a-banner" role="note">
           <span>
             <span className="tag demo">Management demo</span>{' '}

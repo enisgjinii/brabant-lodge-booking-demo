@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { gsap, MOTION_OK, useGSAP } from '../motion/gsap'
 import { Link } from 'react-router-dom'
 import { formatLong, addDays } from '../domain/dates'
 import { usd } from '../domain/pricing'
@@ -7,10 +8,20 @@ import type { BookingEnquiry } from '../domain/types'
 
 export function SuccessView({ enquiry, onAnother }: { enquiry: BookingEnquiry; onAnother: () => void }) {
   const ref = useRef<HTMLHeadingElement>(null)
+  const box = useRef<HTMLDivElement>(null)
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add(MOTION_OK, () => {
+      gsap.from(box.current, { opacity: 0, scale: 0.97, y: 24, duration: 0.8, ease: 'power3.out' })
+      gsap.from('.success .ref', { yPercent: 40, opacity: 0, duration: 1, delay: 0.25, ease: 'power4.out' })
+      gsap.from('.success-grid > *', { y: 24, opacity: 0, duration: 0.8, delay: 0.4, stagger: 0.12, ease: 'power3.out' })
+    })
+    return () => mm.revert()
+  }, { scope: box })
   useEffect(() => { ref.current?.focus() }, [])
   const pkg = getPackage(enquiry.packageId)!
   return (
-    <div className="panel success" role="status">
+    <div className="panel success" role="status" ref={box}>
       <div>
         <p className="eyebrow">Enquiry received</p>
         <h3 ref={ref} tabIndex={-1} style={{ fontSize: 'clamp(28px, 3.4vw, 40px)', margin: '8px 0 12px', outline: 'none' }}>Thank you, {enquiry.contact.name.split(' ')[0]}.</h3>

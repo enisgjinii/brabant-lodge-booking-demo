@@ -1,5 +1,6 @@
 import { formatLong } from '../domain/dates'
 import { usd } from '../domain/pricing'
+import { AnimatedNumber } from '../motion/AnimatedNumber'
 import { STATE_LABEL } from '../domain/availability'
 import type { DaySlot, PriceEstimate, TripPackage } from '../domain/types'
 
@@ -44,7 +45,7 @@ export function SummaryPanel({ pkg, arrival, departure, slot, guests, estimate }
                   <div><dt>Subtotal</dt><dd>{usd(estimate.subtotal)}</dd></div>
                   <div><dt>GST (5%)</dt><dd>{usd(estimate.gst)}</dd></div>
                 </dl>
-                <div className="sum-total"><span>Indicative total, USD</span><b>{usd(estimate.total)}</b></div>
+                <div className="sum-total"><span>Indicative total, USD</span><b><AnimatedNumber value={estimate.total} format={usd} /></b></div>
                 <ul className="sum-notes">
                   {estimate.qualifications.map((q) => <li key={q}>{q}</li>)}
                   <li>Deposit: {estimate.depositLabel}.</li>

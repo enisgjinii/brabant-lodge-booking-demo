@@ -15,16 +15,16 @@ export function TripShowcase({ onEnquire }: { onEnquire: (packageId: string) => 
         const d = KIND_DETAILS[kind]
         const s = SEASONS[kind]
         return (
-          <article key={kind} className={`trip ${kind}`} aria-labelledby={`trip-${kind}`}>
+          <article key={kind} className={`trip ${kind}`} aria-labelledby={`trip-${kind}`} data-reveal data-delay={kind === 'aurora' ? 0.12 : 0}>
             <figure>
-              <Photo src={PHOTOS[kind].src} alt={PHOTOS[kind].alt} />
-              <figcaption>{s.months}</figcaption>
+              <Photo src={PHOTOS[kind].src} alt={PHOTOS[kind].alt} fx="parallax" />
+              <figcaption>
+                <span className="season">{s.months}</span>
+                <h3 id={`trip-${kind}`}>{d.title}</h3>
+                <p>{d.tagline}</p>
+              </figcaption>
             </figure>
             <div className="trip-body">
-              <div>
-                <h3 id={`trip-${kind}`}>{d.title}</h3>
-                <p className="tagline">{d.tagline}</p>
-              </div>
               <ul className="pkg-list" aria-label={`${d.title} packages`}>
                 {packagesOfKind(kind).map((p) => (
                   <li key={p.id} className="pkg-row">
@@ -38,7 +38,7 @@ export function TripShowcase({ onEnquire }: { onEnquire: (packageId: string) => 
                 ))}
               </ul>
               <div>
-                <p className="eyebrow" style={{ marginBottom: 8 }}>Included</p>
+                <p className="eyebrow" style={{ marginBottom: 12, color: 'var(--slate)' }}>What's included</p>
                 <ul className="incl">{d.inclusions.map((i) => <li key={i}>{i}</li>)}</ul>
                 <p className="excl" style={{ marginTop: 10 }}>Not included: {d.exclusions.join(', ').toLowerCase()}.</p>
               </div>

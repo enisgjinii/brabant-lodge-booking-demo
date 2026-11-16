@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { gsap, MOTION_OK, useGSAP } from '../motion/gsap'
 import { addDays, addMonths, formatMonth, monthCells, monthStart } from '../domain/dates'
 
 export interface DayView {
@@ -30,6 +31,16 @@ export function CalendarGrid({ month, onMonthChange, minMonth, maxMonth, selecte
   const [focus, setFocus] = useState<string>(selected && selected.startsWith(month.slice(0, 7)) ? selected : monthStart(month))
   const refs = useRef<Record<string, HTMLButtonElement | null>>({})
   const pendingFocus = useRef(false)
+  const box = useRef<HTMLDivElement>(null)
+
+  // Cells ripple in when the month changes.
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add(MOTION_OK, () => {
+      gsap.from('.cal-cell:not(.pad)', { opacity: 0, y: 10, scale: 0.94, duration: 0.5, ease: 'power3.out', stagger: { each: 0.012, from: 'start' }, clearProps: 'opacity,transform' })
+    })
+    return () => mm.revert()
+  }, { scope: box, dependencies: [month] })
 
   // When the visible month changes, keep the roving focus target inside it.
   useEffect(() => {
@@ -62,7 +73,7 @@ export function CalendarGrid({ month, onMonthChange, minMonth, maxMonth, selecte
   const next = addMonths(month, 1)
 
   return (
-    <div>
+    <div ref={box}>
       <div className="cal-head">
         <h3 aria-live="polite">{formatMonth(month)}</h3>
         <div className="cal-nav">
