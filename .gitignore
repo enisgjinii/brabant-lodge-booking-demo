@@ -4,3 +4,6 @@ dist
 .vercel
 .DS_Store
 .env*
+videos
+*.mp4
+*.vtt
