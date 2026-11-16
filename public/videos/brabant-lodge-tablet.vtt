@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:05.446
+Here is a preview of the booking enquiry experience for Brabant Lodge, shown on an iPad.
+
+00:00:05.446 --> 00:00:08.877
+Everything you will see really works, using example data.
+
+00:00:09.384 --> 00:00:15.088
+Guests land on a calm, full-width page, with the same trips and prices as the lodge's website.
+
+00:00:15.594 --> 00:00:17.081
+Two seasons, five trips.
+
+00:00:17.081 --> 00:00:24.267
+Fishing runs from June to August, aurora viewing from August to September, each with the published price per person.
+
+00:00:24.771 --> 00:00:28.854
+As you scroll, the lodge gallery pins in place and slides sideways.
+
+00:00:31.645 --> 00:00:33.821
+Choosing a trip opens the enquiry.
+
+00:00:33.821 --> 00:00:36.252
+Here, the seven night fishing package.
+
+00:00:36.940 --> 00:00:41.512
+The calendar shows example availability: open, limited, or fully booked.
+
+00:00:41.512 --> 00:00:45.067
+Pick an arrival date, and the whole stay is highlighted.
+
+00:00:45.574 --> 00:00:50.989
+Set the group size, and the indicative price updates, with G S T and the published terms.
+
+00:00:50.989 --> 00:00:53.727
+Nothing is promised until the lodge confirms.
+
+00:00:54.234 --> 00:00:58.075
+Then the guest's details are entered, with clear checks on every field.
+
+00:01:05.236 --> 00:01:09.180
+A review screen makes it clear that this is a request, not a booking.
+
+00:01:12.861 --> 00:01:14.854
+The guest gets a reference number.
+
+00:01:14.854 --> 00:01:19.015
+In this demo, nothing is emailed to the lodge, and no payment is taken.
+
+00:01:19.523 --> 00:01:20.980
+Now for the lodge's side.
+
+00:01:20.980 --> 00:01:24.011
+The new enquiry is already waiting in the dashboard.
+
+00:01:24.516 --> 00:01:29.913
+Peter opens it, reads the details, adds an internal note, and updates the status.
+
+00:01:36.722 --> 00:01:39.416
+Availability shows the spaces on every date.
+
+00:01:39.416 --> 00:01:44.927
+Confirming a request reduces them, and capacity or closed dates can be edited at any time.
+
+00:01:47.689 --> 00:01:52.990
+And every record exports to a C S V file, so the spreadsheet always stays yours.
+
+00:01:54.367 --> 00:01:55.482
+That is the preview.
+
+00:01:55.482 --> 00:02:01.111
+The data is fictional, and the next step is to confirm your hosting and real capacity rules together.
