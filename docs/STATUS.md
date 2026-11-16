@@ -15,3 +15,7 @@
 * Photos were fetched from brabantlodge.com for this private preview; confirm permission before public use.
 * GoDaddy plan, Node hosting eligibility and DNS control are unconfirmed (see docs/GODADDY-INTEGRATION.md).
 * Phase two (online deposits, invoices, notifications, travel documents) is intentionally not built.
+
+## iPad / full-width update
+* Verified in an emulated browser: 820x1180 (iPad portrait), 1180x820 (iPad Air landscape), 1366x1024 (iPad Pro landscape), 1920x1080: no horizontal overflow, no console errors; gallery pins and scrolls sideways; request panel docks beside the list at 1280px+.
+* **Not verified on a real iPad / Safari:** swipe-to-change-month, swipe-right-to-close on the request panel, safe-area insets, and Add to Home Screen (standalone) behaviour use standard touch APIs but were not run on hardware.

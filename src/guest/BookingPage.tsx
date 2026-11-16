@@ -18,6 +18,8 @@ const STEPS = [
 export function BookingPage() {
   const root = useRef<HTMLDivElement>(null)
   const hero = useRef<HTMLElement>(null)
+  const hsView = useRef<HTMLDivElement>(null)
+  const hsTrack = useRef<HTMLDivElement>(null)
   const [preselect, setPreselect] = useState<{ packageId: string; nonce: number } | null>(null)
 
   useScrollEffects(root)
@@ -47,6 +49,21 @@ export function BookingPage() {
       // "How it works": the three numerals count up into place one after another.
       gsap.from('.how > div', { y: 40, opacity: 0, duration: 0.9, stagger: 0.14, ease: 'power3.out', scrollTrigger: { trigger: '.how', start: 'top 85%', once: true } })
       ScrollTrigger.refresh()
+    })
+
+    // Tablet and up: the lodge gallery pins in place and scrolls sideways as you scroll down.
+    // Anywhere else it is a native swipeable, snapping strip.
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      const sec = document.getElementById('lodge')
+      const view = hsView.current
+      const track = hsTrack.current
+      if (!sec || !view || !track) return
+      const dist = () => track.scrollWidth - view.clientWidth + parseFloat(getComputedStyle(view).paddingLeft) * 2
+      if (dist() <= 0) return
+      sec.classList.add('is-pinned')
+      view.classList.add('pinned')
+      gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true } })
+      return () => { sec.classList.remove('is-pinned'); view.classList.remove('pinned') }
     })
     return () => mm.revert()
   }, { scope: root })
@@ -120,10 +137,13 @@ export function BookingPage() {
               <h2 id="lodge-title">Log cabins. A main lodge. The river.</h2>
               <p>Duplex log cabins with queen beds, private bathrooms, wood stoves and daily housekeeping. Meals together in the main lodge.</p>
             </div>
-            <div className="photo-band" data-reveal>
-              <figure><Photo src="lodge-shore.jpg" alt="The lodge on the shoreline with a fishing boat in the foreground" fx="parallax" /></figure>
-              <figure><Photo src="cabin-forest.jpg" alt="A log cabin in the forest among wildflowers at sunrise" fx="parallax" /></figure>
-              <figure><Photo src="cabin-interior.jpg" alt="Inside a log cabin with wood stove and beds" fx="parallax" /></figure>
+            <div className="hs-viewport" ref={hsView} tabIndex={0} role="region" aria-label="Lodge photographs, swipe or scroll sideways">
+              <div className="hs-track" ref={hsTrack}>
+                <figure><Photo src="lodge-shore.jpg" alt="The lodge on the shoreline with a fishing boat in the foreground" /><figcaption>The lodge, from the water</figcaption></figure>
+                <figure><Photo src="cabin-forest.jpg" alt="A log cabin in the forest among wildflowers at sunrise" /><figcaption>Log cabins in the forest</figcaption></figure>
+                <figure><Photo src="cabin-interior.jpg" alt="Inside a log cabin with wood stove and beds" /><figcaption>Inside a cabin</figcaption></figure>
+                <figure><Photo src="aurora-reflection.jpg" alt="Green aurora reflected in the water at night" /><figcaption>Aurora season, August to September</figcaption></figure>
+              </div>
             </div>
           </div>
         </section>

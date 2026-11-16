@@ -21,6 +21,12 @@ Other scripts: `npm run build` (type-check + production build into `dist/`), `np
 
 The build uses relative asset paths and hash routing, so `dist/` can be dropped on any static host or sub-folder, or opened from a plain web server, with no rewrite rules.
 
+## Tablet and full-width behaviour
+
+* Layouts use the full browser width. iPad landscape shows calendar + live summary side by side; portrait stacks with a docked summary bar; 1280px+ docks the request details beside the list.
+* Touch: larger hit areas on coarse pointers, swipe the calendar to change month, swipe right to close the request panel, iOS safe-area insets, and an installable (Add to Home Screen) web app manifest.
+* Motion uses GSAP (ScrollTrigger, Observer) and respects reduced-motion.
+
 ## Suggested demo path (about 60 seconds)
 
 See [docs/PRESENTATION.md](docs/PRESENTATION.md). In short: Explore trips → *Enquire* on a package → pick a date → enter details → *Review* → *Submit* → *See it in the lodge dashboard* → change status, add a note → Availability → Export CSV. *Reset demo data* (banner or Settings) returns to the fictional starting records.

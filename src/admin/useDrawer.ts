@@ -10,7 +10,7 @@ export function useDrawer(onClose: () => void) {
     ref.current?.focus()
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { e.stopPropagation(); closeRef.current(); return }
-      if (e.key !== 'Tab' || !ref.current) return
+      if (e.key !== 'Tab' || !ref.current || window.matchMedia('(min-width: 1280px)').matches) return
       const f = Array.from(ref.current.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input:not(:disabled), select, textarea, [tabindex]:not([tabindex="-1"])'))
       if (f.length === 0) return
       const first = f[0], last = f[f.length - 1]

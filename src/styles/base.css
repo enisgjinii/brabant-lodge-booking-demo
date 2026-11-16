@@ -21,8 +21,8 @@
   --r-xl: 30px;
   --font-display: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
   --font-ui: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
-  --gutter: clamp(20px, 5vw, 56px);
-  --max: 1240px;
+  --gutter: clamp(20px, 4.5vw, 88px);
+  --max: none;
   --ease: cubic-bezier(.22, 1, .36, 1);
   color-scheme: light;
 }
@@ -165,4 +165,7 @@ dialog.modal::backdrop { background: rgba(0, 0, 0, .38); backdrop-filter: blur(1
 .legend i.full { background: var(--ivory); box-shadow: inset 0 0 0 1px var(--rule-strong); }
 .legend i.unavailable { box-shadow: inset 0 0 0 1px var(--rule-strong); background: repeating-linear-gradient(135deg, transparent 0 3px, var(--rule) 3px 4px); }
 .legend i.outside { box-shadow: inset 0 0 0 1px var(--rule); opacity: .5; }
-@media (max-width: 520px) { .cal-cell { min-height: 56px; padding: 6px; border-radius: 11px; } .cal-cell .s { font-size: 10.5px; } .cal-grid, .cal-rows { gap: 4px; } .cal-cell .s .w { display: none; } }
+.cal-box { container-type: inline-size; }
+@container (max-width: 640px) { .cal-cell .s .w { display: none; } }
+@container (max-width: 460px) { .cal-cell { min-height: 56px; padding: 6px; border-radius: 11px; } .cal-cell .s { font-size: 10.5px; } .cal-grid, .cal-rows { gap: 4px; } }
+@container (min-width: 900px) { .cal-cell { min-height: clamp(76px, 6vw, 110px); padding: 12px 14px; } .cal-cell .d { font-size: 19px; } .cal-cell .s { font-size: 13px; } }

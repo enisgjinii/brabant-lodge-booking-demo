@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { Observer } from '../motion/gsap'
 import { StatusBadge } from '../components/StatusBadge'
 import { useDrawer } from './useDrawer'
 import { HOLDING_STATUSES, canHold, enquiryKind, getSlot } from '../domain/availability'
@@ -11,6 +12,15 @@ import { addNote, setStatus, useDemoState } from '../store/store'
 export function RequestDrawer({ enquiry: e, onClose }: { enquiry: BookingEnquiry; onClose: () => void }) {
   const { availability, enquiries } = useDemoState()
   const ref = useDrawer(onClose)
+
+  // Dock beside the list on wide screens (class read by touch.css); swipe right to dismiss on touch.
+  useEffect(() => {
+    const shell = document.querySelector('.admin')
+    shell?.classList.add('has-drawer')
+    const o = ref.current ? Observer.create({ target: ref.current, type: 'touch', lockAxis: true, tolerance: 90, preventDefault: false, onRight: onClose }) : undefined
+    return () => { shell?.classList.remove('has-drawer'); o?.kill() }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const [note, setNote] = useState('')
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null)
   const pkg = getPackage(e.packageId)

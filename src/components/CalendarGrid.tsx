@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { gsap, MOTION_OK, useGSAP } from '../motion/gsap'
+import { gsap, MOTION_OK, Observer, useGSAP } from '../motion/gsap'
 import { addDays, addMonths, formatMonth, monthCells, monthStart } from '../domain/dates'
 
 export interface DayView {
@@ -32,12 +32,28 @@ export function CalendarGrid({ month, onMonthChange, minMonth, maxMonth, selecte
   const refs = useRef<Record<string, HTMLButtonElement | null>>({})
   const pendingFocus = useRef(false)
   const box = useRef<HTMLDivElement>(null)
+  const prevMonth = useRef(month)
+  const live = useRef({ month, minMonth, maxMonth, onMonthChange })
+  live.current = { month, minMonth, maxMonth, onMonthChange }
+
+  // Touch: swipe the grid left/right to move between months (iPad / iPhone).
+  useGSAP(() => {
+    if (!box.current) return
+    const o = Observer.create({
+      target: box.current, type: 'touch', lockAxis: true, tolerance: 60, preventDefault: false,
+      onLeft: () => { const l = live.current; const n = addMonths(l.month, 1); if (n <= l.maxMonth) l.onMonthChange(n) },
+      onRight: () => { const l = live.current; const n = addMonths(l.month, -1); if (n >= l.minMonth) l.onMonthChange(n) },
+    })
+    return () => o.kill()
+  }, { scope: box })
 
   // Cells ripple in when the month changes.
   useGSAP(() => {
     const mm = gsap.matchMedia()
     mm.add(MOTION_OK, () => {
-      gsap.from('.cal-cell:not(.pad)', { opacity: 0, y: 10, scale: 0.94, duration: 0.5, ease: 'power3.out', stagger: { each: 0.012, from: 'start' }, clearProps: 'opacity,transform' })
+      const dir = month > prevMonth.current ? 1 : month < prevMonth.current ? -1 : 0
+      prevMonth.current = month
+      gsap.from('.cal-cell:not(.pad)', { opacity: 0, x: dir * 36, y: dir ? 0 : 10, scale: dir ? 1 : 0.94, duration: 0.55, ease: 'power3.out', stagger: { each: 0.011, from: dir < 0 ? 'end' : 'start' }, clearProps: 'opacity,transform' })
     })
     return () => mm.revert()
   }, { scope: box, dependencies: [month] })
@@ -73,7 +89,7 @@ export function CalendarGrid({ month, onMonthChange, minMonth, maxMonth, selecte
   const next = addMonths(month, 1)
 
   return (
-    <div ref={box}>
+    <div ref={box} className="cal-box">
       <div className="cal-head">
         <h3 aria-live="polite">{formatMonth(month)}</h3>
         <div className="cal-nav">
